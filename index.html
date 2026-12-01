@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abraham Ordaz — AI Video Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#f2f2f2;--dim:#8d8d8d;--line:#222}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:Inter,Helvetica,Arial,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;padding:20px 5vw;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav div{display:flex;gap:28px}
+nav a{text-decoration:none}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5vw;padding:12vh 5vw 6vh}
+h1{font-weight:200;font-size:clamp(48px,9vw,140px);line-height:.95;letter-spacing:-.02em}
+.role{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,2vw,28px);color:var(--dim);margin-top:28px;line-height:1.5}
+.hero img{width:100%;max-height:78vh;object-fit:cover;filter:grayscale(.2) contrast(1.05)}
+.quote{position:relative;height:70vh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.quote video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.quote p{position:relative;font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(32px,5vw,72px);line-height:1.2;padding:0 8vw}
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:5vw;padding:16vh 5vw}
+h2{font-weight:200;font-size:clamp(34px,4.4vw,64px);letter-spacing:-.01em}
+.about p{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,1.9vw,27px);line-height:1.55;color:#ddd}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;padding:0 5vw 14vh}
+.pillars h3{font-weight:300;font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.pillars p{font-family:"Cormorant Garamond",serif;color:var(--dim);font-size:19px;line-height:1.5}
+.sec{padding:10vh 5vw;border-top:1px solid var(--line)}
+.sec>.head{display:flex;align-items:baseline;gap:20px;margin-bottom:6vh}
+.sec .n{color:var(--dim);font-size:13px;letter-spacing:.14em}
+.grid{display:flex;flex-wrap:wrap;gap:3vw;align-items:flex-start}
+.card{flex:1 1 560px;max-width:900px;cursor:pointer}
+.card.v{flex:0 1 300px}
+.card.s{flex:1 1 480px;max-width:700px;cursor:default}
+.card .m{position:relative;overflow:hidden;background:#0c0c0c}
+.card video,.card img{display:block;width:100%;height:auto;transition:transform .6s}
+.card:hover video,.card:hover img{transform:scale(1.03)}
+.card .t{margin-top:14px;font-size:17px;font-weight:300}
+.card .t small{color:var(--dim);font-size:13px;margin-left:8px}
+.card .d{font-family:"Cormorant Garamond",serif;color:var(--dim);font-size:18px;line-height:1.45;margin-top:6px}
+.stills{display:flex;gap:3vw}.stills img{width:calc(50% - 1.5vw)}
+footer{padding:16vh 5vw 8vh;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+footer h2{font-size:clamp(40px,6vw,96px)}
+footer dl{display:grid;gap:26px}
+footer dt{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+footer dd{font-family:"Cormorant Garamond",serif;font-size:26px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9;display:none;place-items:center;padding:4vh 4vw}
+#lb.on{display:grid}#lb video{max-width:92vw;max-height:84vh}
+#lb p{position:absolute;bottom:3vh;left:0;right:0;text-align:center;color:var(--dim);font-size:14px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
+@media(max-width:800px){.hero,.about,footer{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.card.v{flex:1 1 44%}nav div{gap:14px}}
+</style></head><body>
+<nav><span>A. Ordaz</span><div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+ <div><h1>ABRAHAM<br>ORDAZ</h1><p class="role">AI Video Creator<br>Audio Engineer / Videographer<br>Editor / Content Creator</p></div>
+ <img src="media/retrato.jpg" alt="Abraham Ordaz">
+</header>
+
+<section class="quote"><video src="media/reel.mp4" autoplay muted loop playsinline></video><p>Capturing moments,<br>creating emotions.</p></section>
+
+<section class="about" id="about"><h2>About me</h2>
+<p>I am an audio and video engineer with a passion for creating compelling content. I now direct AI-generated commercials end to end, from reference image to final cut, and I bring a background in live event production, 3D animation in Blender and motion graphics in After Effects.</p></section>
+<section class="pillars rv">
+<div><h3>Audio</h3><p>Audio transforms visuals into immersive experiences that captivate the viewer.</p></div>
+<div><h3>Video</h3><p>Video is the tool that captures the essence of life, the beauty of each fleeting moment.</p></div>
+<div><h3>Editing</h3><p>Editing is the art of giving shape and life to images, sculpting with precision and creativity.</p></div>
+</section>
+
+<main id="work"></main>
+
+<footer id="contact"><h2>Let us work<br>together</h2>
+<dl><div><dt>Demo Reel</dt><dd><a href="https://youtu.be/Y_O1IYouZBI">youtu.be/Y_O1IYouZBI</a></dd></div>
+<div><dt>Email</dt><dd><a href="mailto:j.abraham.h.o@gmail.com">j.abraham.h.o@gmail.com</a></dd></div>
+<div><dt>Phone</dt><dd>771-154-0756</dd></div></dl></footer>
+
+<div id="lb"><video controls></video><p>click anywhere to close · esc</p></div>
+
+<script>
+const S=[
+["AI commercials",[
+ ["aura","AURA","perfume spot","Concept to final cut in Higgsfield: a generated reference image keeps the bottle consistent across scenes, then each shot is animated from its start image with Seedance 2.0.","v"],
+ ["nevo","NEVO","lemon soda spot","Second spot, same pipeline: consistent product across shots, generated images turned into video and cut together.","v"]]],
+["Demo reel",[["reel","Demo Reel","1:31","Band, bar, Day of the Dead altar, illustrated cover and street shots in a single reel."]]],
+["Motion graphics",[
+ ["logo28","Logo 28 animation","0:09","Logo emerges as white relief and turns to color with a circular wipe. Built in After Effects."],
+ ["social","Social media sample","1:06","Animated captions, drawn-on charts, crumpled-paper texture and memes in a short-form format. Spanish-language.","v"]]],
+["3D and animation",[
+ ["minecraft","Minecraft short","0:16","Alex draws her sword as a zombie closes in, in a textured Minecraft world: character rigs, run cycle and a cut from wide shot to close-up for the standoff. Modeled and animated in Blender."],
+ ["reaper","Devil Reaper","loop","Original cartoon character with horns, bow tie and a scythe banner, rigged and animated in Blender. Also rendered as a transparent subscription alert for live streams."],
+ ["STILLS","Paste Rabioso","stills","3D wrestler modeled with MPFB and a custom head, posed, rendered and exported to STL for a 15 cm print."]]],
+["Branded promos",[
+ ["mamon","MAMON promo","0:54","Recipe film from bar to gratin: macro shots of prep, sauce pour and cheese, closing on the logo."],
+ ["ignacia","Ignacia Guest House promo","0:35","Room-by-room walkthrough, each room with its own color palette, closing on the logo."]]],
+["Events and documentary",[
+ ["aftermovie","AfterMovie, 81st anniversary","1:19","Corporate event coverage."],
+ ["maria","Maria Cesar, artist profile","1:20","Two-camera interview with b-roll, cut from 12 minutes down to her introduction and her answer on what art is for."],
+ ["muertos","Storytelling: Day of the Dead","","Short documentary with interview and screen printing.","v"]]],
+["Music and rhythm",[
+ ["huaraches","Huaraches music video","0:16","Vertical, fast-cut piece built around the music.","v"],
+ ["holbox","Holbox","0:25","Vertical, fast-cut piece built around the music.","v"]]]];
+const main=document.getElementById('work');
+const lb=document.getElementById('lb'),lbv=lb.querySelector('video');
+S.forEach(([name,items],i)=>{
+ const s=document.createElement('section');s.className='sec rv';
+ s.innerHTML=`<div class="head"><span class="n">0${i+1}</span><h2>${name}</h2></div><div class="grid"></div>`;
+ const g=s.querySelector('.grid');
+ items.forEach(([id,t,sub,d,v])=>{
+  const c=document.createElement('div');
+  if(id==='STILLS'){c.className='card s';
+   c.innerHTML=`<div class="stills"><img src="media/paste3d_foto.png"><img src="media/paste3d_foto_lucha.png"></div><div class="t">${t}<small>${sub}</small></div><div class="d">${d}</div>`;}
+  else{c.className='card '+(v||'');
+   c.innerHTML=`<div class="m"><video src="media/${id}.mp4" poster="media/${id}.jpg" muted loop playsinline preload="none"></video></div><div class="t">${t}<small>${sub}</small></div><div class="d">${d}</div>`;
+   const vd=c.querySelector('video');
+   c.onmouseenter=()=>vd.play().catch(()=>{});c.onmouseleave=()=>{vd.pause();vd.currentTime=0};
+   c.onclick=()=>{vd.pause();lbv.src=vd.src;lbv.currentTime=0;lb.classList.add('on');lbv.play()};}
+  g.appendChild(c)});
+ main.appendChild(s)});
+lb.onclick=e=>{if(e.target!==lbv){lbv.pause();lb.classList.remove('on')}};
+addEventListener('keydown',e=>{if(e.key==='Escape'){lbv.pause();lb.classList.remove('on')}});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.08});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+</script></body></html>
