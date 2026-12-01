@@ -39,6 +39,8 @@ h2{font-weight:200;font-size:clamp(34px,4.4vw,64px);letter-spacing:-.01em}
 .card .t{margin-top:14px;font-size:17px;font-weight:300}
 .card .t small{color:var(--dim);font-size:13px;margin-left:8px}
 .card .d{font-family:"Cormorant Garamond",serif;color:var(--dim);font-size:18px;line-height:1.45;margin-top:6px}
+.card.g{flex:1 1 100%;max-width:none;cursor:default}.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw}.gal img{aspect-ratio:4/5;object-fit:cover}
+@media(max-width:800px){.gal{grid-template-columns:repeat(2,1fr)}}
 .stills{display:flex;gap:3vw}.stills img{width:calc(50% - 1.5vw)}
 footer{padding:16vh 5vw 8vh;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:5vw}
 footer h2{font-size:clamp(40px,6vw,96px)}
@@ -81,7 +83,8 @@ footer dd{font-family:"Cormorant Garamond",serif;font-size:26px}
 const S=[
 ["AI commercials",[
  ["aura","AURA","perfume spot","Concept to final cut in Higgsfield: a generated reference image keeps the bottle consistent across scenes, then each shot is animated from its start image with Seedance 2.0.","v"],
- ["nevo","NEVO","lemon soda spot","Second spot, same pipeline: consistent product across shots, generated images turned into video and cut together.","v"]]],
+ ["nevo","NEVO","lemon soda spot","Second spot, same pipeline: consistent product across shots, generated images turned into video and cut together.","v"],
+ ["GALERIA","Product stills","Gemini","Product-only and product-with-person images, each keeping the label and shape identical to the reference."]]],
 ["Demo reel",[["reel","Demo Reel","1:31","Band, bar, Day of the Dead altar, illustrated cover and street shots in a single reel."]]],
 ["Motion graphics",[
  ["logo28","Logo 28 animation","0:09","Logo emerges as white relief and turns to color with a circular wipe. Built in After Effects."],
@@ -108,7 +111,9 @@ S.forEach(([name,items],i)=>{
  const g=s.querySelector('.grid');
  items.forEach(([id,t,sub,d,v])=>{
   const c=document.createElement('div');
-  if(id==='STILLS'){c.className='card s';
+  if(id==='GALERIA'){c.className='card g';
+   c.innerHTML=`<div class="gal">${['aura_escenario','aura_persona','nevo_escenario','nevo_persona'].map(n=>`<img src="media/${n}.jpg" loading="lazy">`).join('')}</div><div class="t">${t}<small>${sub}</small></div><div class="d">${d}</div>`;}
+  else if(id==='STILLS'){c.className='card s';
    c.innerHTML=`<div class="stills"><img src="media/paste3d_foto.png"><img src="media/paste3d_foto_lucha.png"></div><div class="t">${t}<small>${sub}</small></div><div class="d">${d}</div>`;}
   else{c.className='card '+(v||'');
    c.innerHTML=`<div class="m"><video src="media/${id}.mp4" poster="media/${id}.jpg" muted loop playsinline preload="none"></video></div><div class="t">${t}<small>${sub}</small></div><div class="d">${d}</div>`;
